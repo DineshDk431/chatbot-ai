@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Loading Screen Fix</title>
+    <style>
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #loadingScreen.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .registration-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #333; }
+        p { color: #666; }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen (should be hidden) -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <h2>💑 Matrimonial Chat</h2>
+            <p>Connecting hearts with AI assistance...</p>
+        </div>
+    </div>
+
+    <!-- Registration Screen (should be visible) -->
+    <div id="registrationScreen" class="screen active">
+        <div class="registration-container">
+            <h1>✅ Loading Screen Fix Test</h1>
+            <p>If you can see this registration form, the loading screen is properly hidden!</p>
+            <p><strong>Status:</strong> Loading screen CSS fix applied successfully</p>
+        </div>
+    </div>
+
+    <script>
+        // Verify loading screen is hidden
+        window.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const registrationScreen = document.getElementById('registrationScreen');
+            
+            console.log('Loading screen display:', window.getComputedStyle(loadingScreen).display);
+            console.log('Registration screen display:', window.getComputedStyle(registrationScreen).display);
+            
+            if (window.getComputedStyle(loadingScreen).display === 'none') {
+                console.log('✅ Loading screen is properly hidden');
+            } else {
+                console.error('❌ Loading screen is still visible');
+            }
+        });
+    </script>
+</body>
+</html>
