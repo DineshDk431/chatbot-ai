@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💑 Matrimonial Chat - Find Your Perfect Match</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💑</text></svg>">
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Premium Styles -->
+    <link rel="stylesheet" href="styles_premium.css?v=5">
+</head>
+<body>
+    <!-- Registration Screen -->
+    <div id="registrationScreen" class="screen active">
+        <div class="registration-container">
+            <div class="registration-header">
+                <h1>💑 Matrimonial Chat Login</h1>
+                <p>Access your profile and start AI-powered conversations</p>
+            </div>
+            
+            <form id="registrationForm" class="registration-form">
+                <div class="login-info">
+                    <p><i class="fas fa-info-circle"></i> Enter your details to access the matrimonial chat</p>
+                    <p><small>Your profile details will be automatically loaded from our backend system</small></p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Full Name *</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="userId">User ID *</label>
+                    <input type="text" id="userId" name="userId" required placeholder="Enter your matrimonial ID">
+                    <small class="form-help">This is your unique matrimonial profile ID</small>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login to Chat
+                </button>
+                
+                <div class="login-footer">
+                    <p><small>🤖 AI-powered conversation assistance included</small></p>
+                    <p><small>💑 Find your perfect match with intelligent suggestions</small></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Chat Screen -->
+    <div id="chatScreen" class="screen">
+        <div class="chat-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <h3 id="currentUserName">User</h3>
+                            <span id="currentUserStatus">Online</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="online-users">
+                    <h4><i class="fas fa-users"></i> Online Matches (<span id="onlineCount">0</span>)</h4>
+                    <div id="usersList" class="users-list">
+                        <!-- Online users will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <button id="logoutBtn" class="btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-partner-info">
+                        <div class="partner-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="partner-details">
+                            <h3 id="chatPartnerName">Select a match to start chatting</h3>
+                            <span id="chatPartnerStatus">Click on a user from the sidebar</span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <div class="compatibility-score">
+                            <i class="fas fa-heart"></i>
+                            <span id="compatibilityScore">--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="messages-container" id="messagesContainer">
+                    <div class="welcome-message">
+                        <div class="welcome-content">
+                            <i class="fas fa-comments"></i>
+                            <h3>Welcome to Matrimonial Chat!</h3>
+                            <p>Select a match from the sidebar to start a meaningful conversation.</p>
+                            <p>Our AI will help you with suggestions to make your conversations more engaging!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Suggestions Panel -->
+                <div id="aiSuggestionsPanel" class="ai-suggestions-panel">
+                    <div class="suggestions-header">
+                        <h4><i class="fas fa-robot"></i> AI Suggestions</h4>
+                        <button id="closeSuggestions" class="close-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="suggestionsList" class="suggestions-list">
+                        <!-- AI suggestions will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="message-input-area">
+                    <div class="input-container">
+                        <input type="text" id="messageInput" placeholder="Type your message..." disabled>
+                        <button id="sendBtn" class="send-btn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-stats">
+                        <span id="engagementIndicator" class="engagement-indicator">
+                            <i class="fas fa-chart-line"></i> Engagement: <span id="engagementScore">--</span>
+                        </span>
+                        <span id="typingIndicator" class="typing-indicator" style="display: none;">
+                            <i class="fas fa-ellipsis-h"></i> AI is analyzing...
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="notification-toast">
+        <div class="toast-content">
+            <i class="fas fa-info-circle"></i>
+            <span id="toastMessage">Notification message</span>
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
